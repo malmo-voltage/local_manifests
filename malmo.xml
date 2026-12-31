@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="malmo-voltage" fetch="https://github.com/malmo-voltage/" />
+  <remote name="pencil" fetch="https://github.com/pencil-association/" />
+  <remote name="sedona61" fetch="https://github.com/Motorola-Sedona61/" />
+
+  <!-- Based on pencil-association/local_manifests (local-manifest-voltage-malmo.xml).
+       Everything comes from Motorola-Sedona61 except four repositories:
+       malmo (adds the VoltageOS product and fixes), malmo-kernel (adds kernel.release, which the
+       device tree requires), sm6375-common (adds fixes) and qcom-caf/common (VoltageOS version
+       plus SM6375 support). The device, common and both vendor trees belong together: change them
+       as a set. -->
+
+  <!-- Moto G85 (malmo) device, kernel & vendor trees -->
+  <remove-project path="device/motorola/malmo" optional="true" />
+  <project path="device/motorola/malmo" name="android_device_motorola_malmo" remote="malmo-voltage" revision="refs/heads/voltage-17" />
+  <remove-project path="device/motorola/malmo-kernel" optional="true" />
+  <project path="device/motorola/malmo-kernel" name="android_device_motorola_malmo-kernel" remote="malmo-voltage" revision="refs/heads/voltage-17" />
+  <remove-project path="vendor/motorola/malmo" optional="true" />
+  <project path="vendor/motorola/malmo" name="proprietary_vendor_motorola_malmo" remote="sedona61" revision="refs/heads/lineage-24.0" />
+
+  <!-- Motorola SM6375 common trees -->
+  <remove-project path="device/motorola/sm6375-common" optional="true" />
+  <project path="device/motorola/sm6375-common" name="android_device_motorola_sm6375-common" remote="malmo-voltage" revision="refs/heads/voltage-17" />
+  <remove-project path="vendor/motorola/sm6375-common" optional="true" />
+  <project path="vendor/motorola/sm6375-common" name="proprietary_vendor_motorola_sm6375-common" remote="sedona61" revision="refs/heads/lineage-24.0" />
+
+  <!-- Shared Motorola & NFC HALs -->
+  <remove-project path="hardware/motorola" optional="true" />
+  <project path="hardware/motorola" name="android_hardware_motorola" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/samsung_slsi/nfc" optional="true" />
+  <project path="hardware/samsung_slsi/nfc" name="android_hardware_samsung_slsi_nfc" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+
+  <!-- Qualcomm SM6375 (6.1) HALs -->
+  <remove-project path="hardware/qcom-caf/common" optional="true" />
+  <project path="hardware/qcom-caf/common" name="android_hardware_qcom_common" remote="pencil" revision="refs/heads/voltage-17">
+    <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/msm8953/Android.bp" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8996/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8996/Android.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450-6.6/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8850/Android.bp" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm6375-6.1/Android.bp" />
+  </project>
+  <remove-project path="hardware/qcom-caf/fogos-legacy-audio" optional="true" />
+  <project path="hardware/qcom-caf/fogos-legacy-audio" name="android_hardware_qcom_audio" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/display" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/display" name="android_hardware_qcom_display" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/data-ipa-cfg-mgr" name="android_vendor_qcom_opensource_data_ipa_cfg_mgr" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+
+  <remove-project path="vendor/qcom/opensource/healthd-ext" optional="true" />
+  <project path="vendor/qcom/opensource/healthd-ext" name="android_vendor_qcom_opensource_healthd-ext" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/bootctrl" optional="true" />
+  <project path="hardware/qcom-caf/bootctrl" name="android_hardware_qcom_bootctrl" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/thermal" optional="true" />
+  <project path="hardware/qcom-caf/thermal" name="android_hardware_qcom_thermal" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/audio/primary-hal" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/audio/primary-hal" name="android_hardware_qcom_audio_ar" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/audio/pal" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/audio/pal" name="android_vendor_qcom_opensource_arpal_lx" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/audio/agm" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/audio/agm" name="android_vendor_qcom_opensource_agm" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/audio/graphservices" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/audio/graphservices" name="android_vendor_qcom_opensource_audioreach_graphservices" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+  <remove-project path="hardware/qcom-caf/sm6375-6.1/dataipa" optional="true" />
+  <project path="hardware/qcom-caf/sm6375-6.1/dataipa" name="android_vendor_qcom_opensource_dataipa" remote="sedona61" revision="refs/heads/lineage-24.0-6.1" />
+</manifest>
